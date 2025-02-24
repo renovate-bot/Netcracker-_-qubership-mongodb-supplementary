@@ -1,0 +1,107 @@
+{{- if eq (include "fromValuesThenEnvElseDefault" (dict "dotVar" .Values.prometheusExporter.install "envVar" .Values.MONITORING_ENABLED "default" true )) "true" }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  labels:
+    app.kubernetes.io/component: monitoring
+    prometheus: mongodb-prometheus-exporter
+    role: alert-rules
+  name: prometheus-mongodb-rules.v1
+spec:
+  groups:
+  - name: {{ .Release.Namespace }}-{{ .Release.Name}}
+    rules:
+    - alert: MongoDB replication lag
+      annotations:
+        summary: MongoDB replication lag
+        description: Mongodb replication lag is more than 10s
+      expr: 'avg(mongodb_mongod_replset_member_optime_date{namespace="{{ .Release.Namespace }}", state="PRIMARY"}) - avg(mongodb_mongod_replset_member_optime_date{namespace="{{ .Release.Namespace }}", state="SECONDARY"}) > 10'
+      labels:
+        severity: critical
+        namespace: {{ .Release.Namespace }}
+        service: {{ .Release.Name }}
+    - alert: MongoDB replication Status 3 (RECOVERING)
+      annotations:
+        summary: MongoDB replication Status 3
+        description: MongoDB Replication set member either perform startup self-checks, or transition from completing a rollback or resync
+      expr: 'mongodb_mongod_replset_member_state{namespace="{{ .Release.Namespace }}"} == 3'
+      labels:
+        severity: critical
+        namespace: {{ .Release.Namespace }}
+        service: {{ .Release.Name }}
+    - alert: MongoDB replication Status 6 (UNKNOWN)
+      annotations:
+        summary: MongoDB replication Status 6
+        description: MongoDB Replication set member as seen from another member of the set, is not yet known
+      expr: 'mongodb_mongod_replset_member_state{namespace="{{ .Release.Namespace }}"} == 6'
+      labels:
+        severity: critical
+        namespace: {{ .Release.Namespace }}
+        service: {{ .Release.Name }}
+    - alert: MongoDB replication Status 8 (DOWN)
+      annotations:
+        summary: MongoDB replication Status 8
+        description: MongoDB Replication set member as seen from another member of the set, is unreachable
+      expr: 'mongodb_mongod_replset_member_state{namespace="{{ .Release.Namespace }}"} == 8'
+      labels:
+        severity: critical
+        namespace: {{ .Release.Namespace }}
+        service: {{ .Release.Name }}
+    - alert: MongoDB replication Status 9 (ROLLBACK)
+      annotations:
+        summary: MongoDB replication Status 9
+        description: MongoDB Replication set member is actively performing a rollback. Data is not available for reads
+      expr: 'mongodb_mongod_replset_member_state{namespace="{{ .Release.Namespace }}"} == 9'
+      labels:
+        severity: critical
+        namespace: {{ .Release.Namespace }}
+        service: {{ .Release.Name }}
+    - alert: MongoDB replication Status 10 (REMOVED)
+      annotations:
+        summary: MongoDB replication Status 10
+        description: MongoDB Replication set member was once in a replica set but was subsequently removed
+      expr: 'mongodb_mongod_replset_member_state{namespace="{{ .Release.Namespace }}"} == 10'
+      labels:
+        severity: critical
+        namespace: {{ .Release.Namespace }}
+        service: {{ .Release.Name }}
+    - alert: MongoDB cursors timeouts
+      annotations:
+        summary: MongoDB cursors timeouts
+        description: Too many cursors are timing out
+      expr: 'increase(mongodb_mongos_metrics_cursor_timed_out_total{namespace="{{ .Release.Namespace }}"}[10m]) > 100'
+      labels:
+        severity: warning
+        namespace: {{ .Release.Namespace }}
+        service: {{ .Release.Name }}
+    - alert: MongoDB CPU Usage
+      annotations:
+        summary: Some of MongoDB pods CPU load is higher than 95 percents
+        description: MongoDB CPU load is higher than 95 percents
+      expr: '(max by(pod, namespace, container) (
+                 rate(container_cpu_usage_seconds_total{container!~"POD|",image!="",namespace="{{ .Release.Namespace }}",pod=~".*"}[1m])
+             )) / on(pod, container) (
+                 kube_pod_container_resource_limits_cpu_cores{namespace="{{ .Release.Namespace }}",pod=~".*"}
+            ) > 0.95'
+      labels:
+        severity: warning
+        namespace: {{ .Release.Namespace }}
+        service: {{ .Release.Name }}
+    - alert: MongoDB Memory Usage
+      annotations:
+        summary: Some of MongoDB pods memory usage is higher than 95 percents
+        description: MongoDB memory usage is higher than 95 percents
+      expr: '(
+               label_replace(
+                 sum(container_memory_working_set_bytes{pod=~".*",namespace="{{ .Release.Namespace }}",image!="",container!~"POD|"}) by (pod),
+                "needed_pod", "$1", "pod", "(.*)")
+             )
+                / on(needed_pod)
+             (
+                label_replace(avg(kube_pod_container_resource_limits_memory_bytes{exported_namespace="{{ .Release.Namespace }}",exported_pod=~".*"}) by (exported_pod), "needed_pod", "$1", "exported_pod", "(.*)")
+             ) > 0.95'
+      labels:
+        severity: warning
+        namespace: {{ .Release.Namespace }}
+        service: {{ .Release.Name }}
+  {{ end }}
