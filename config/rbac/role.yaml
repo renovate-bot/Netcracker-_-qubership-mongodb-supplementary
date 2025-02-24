@@ -1,0 +1,32 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - qubership.org
+  resources:
+  - mongodbsupplservices
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - qubership.org
+  resources:
+  - mongodbsupplservices/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - qubership.org
+  resources:
+  - mongodbsupplservices/status
+  verbs:
+  - get
+  - patch
+  - update
