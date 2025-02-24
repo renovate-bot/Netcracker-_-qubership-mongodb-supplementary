@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"github.com/Netcracker/qubership-credential-manager v0.0.3/pkg/manager"
+	"github.com/Netcracker/qubership-credential-manager/pkg/manager"
 	v1 "k8s.io/api/core/v1"
 )
 
