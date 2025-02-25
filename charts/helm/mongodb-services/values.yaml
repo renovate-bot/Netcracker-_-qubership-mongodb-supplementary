@@ -273,7 +273,7 @@ dbaas:
 
 prometheusExporter:
   # Mandatory Monitoring docker image link
-  dockerImage: artifactorycn.netcracker.com:17152/netcracker/qubership-mongodb-prometheus-exporter:main
+  dockerImage:  ghcr.io/netcracker/qubership-mongodb-prometheus-exporter:main
   priorityClassName:
   # Key-value node labels for monitoring.
   # Example:
@@ -330,7 +330,7 @@ vaultDBEngine:
 
 robotTests:
   install: false
-  dockerImage: artifactorycn.netcracker.com:17152/netcracker/qubership-mongodb-tests:main
+  dockerImage:  ghcr.io/netcracker/qubership-mongodb-tests:main
   priorityClassName:
   tags:
   mainSide: left
