@@ -176,8 +176,8 @@ spec:
       {{ template "getBackupResourcesForProfile" (dict "envVar" .Values.MONGODB_PROFILE "dotVar" .Values.global.profile "values" .Values) }}
     numParallelConnections: {{ .Values.backup.numParallelConnections }}
     granularNumParallelConnections: {{ .Values.backup.granularNumParallelConnections}}
-    mongoBackupDB: {{ .Values.backup.mongoBackupDB }}
-    mongoSourceDB: {{ .Values.backup.mongoSourceDB }}
+    mongoSourceDB: {{ .Values.backup.mongoSourceDB | default "" | quote }}
+    mongoBackupDB: {{ .Values.backup.mongoBackupDB | default "" | quote }}
     enableFullRestore: {{ .Values.backup.enableFullRestore }}
     {{- if .Values.backup.configCollections }}
     configCollections:
