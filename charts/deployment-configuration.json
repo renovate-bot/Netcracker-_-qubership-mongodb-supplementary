@@ -1,6 +1,5 @@
 {
   "statusPolling":{
-    "apiVersion": "qubership.org/v1",
     "resourceType": "mongodbsupplservices.qubership.org",
     "resourceName": "mongodb-services-operator",
     "statusPath": "$.status.conditions[?(@.type=='Successful')]",
