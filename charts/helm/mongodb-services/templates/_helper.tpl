@@ -449,7 +449,7 @@ Usage example:
     {{- if .Values.backup.install -}}
       {{- printf "deployment mongodb-backup-daemon mongodb-backup-daemon %s, " (include "find_image" (dict "deployName" "backupDaemon" "SERVICE_NAME" "backupDaemon" "vals" .Values "default" "not_found")) -}}
     {{- end -}}
-    {{- printf "deployment  %s  %s %s, " .Values.operator.operatorName .Values.operator.operatorName (include "find_image" (dict "deployName" "operator" "SERVICE_NAME" "mongodb-services" "vals" .Values "default" "not_found")) -}}
+    {{- printf "deployment  %s  %s %s, " .Values.operator.operatorName .Values.operator.operatorName (include "find_image" (dict "deployName" "dockerMongodbService" "SERVICE_NAME" "dockerMongodbService" "vals" .Values "default" "not_found")) -}}
   {{- end -}}
 {{- end -}}
 
