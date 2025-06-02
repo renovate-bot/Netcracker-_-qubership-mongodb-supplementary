@@ -18,8 +18,16 @@ package controller
 
 import (
 	"context"
+	"fmt"
+	"strings"
+	"time"
+
 	"k8s.io/apimachinery/pkg/api/errors"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/apimachinery/pkg/runtime/schema"
+	k8type "k8s.io/apimachinery/pkg/types"
+	"k8s.io/apimachinery/pkg/util/wait"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/event"
@@ -27,10 +35,12 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
 	"github.com/Netcracker/qubership-mongodb-supplementary/api/v1alpha1"
+	"github.com/Netcracker/qubership-mongodb-supplementary/pkg"
 	"github.com/Netcracker/qubership-nosqldb-operator-core/pkg/core"
 	"github.com/Netcracker/qubership-nosqldb-operator-core/pkg/types"
-	"github.com/Netcracker/qubership-mongodb-supplementary/pkg"
 )
+
+var setupLog = ctrl.Log.WithName("setup")
 
 // MongodbSupplServiceReconciler reconciles a MongodbSupplService object
 type MongodbSupplServiceReconciler struct {
@@ -53,8 +63,73 @@ type MongodbSupplServiceReconciler struct {
 // For more details, check Reconcile and its Result here:
 // - https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.17.3/pkg/reconcile
 func (r *MongodbSupplServiceReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
+	err := WaitForMongoDBOperatorReady(r.Client, "mongodb-operator", req.Namespace)
+	if err != nil {
+		setupLog.Info("MongoDB Operator not ready...")
+		return ctrl.Result{RequeueAfter: 15 * time.Second}, nil
+	}
+
 	reconc, err := r.Reconciler.Reconcile(ctx, req)
 	return reconc, err
+}
+
+func WaitForMongoDBOperatorReady(k8sClient client.Client, name, namespace string) error {
+	setupLog.Info("Waiting for MongoDB CR to be ready...")
+	ctx := context.Background()
+
+	mongoGVK := schema.GroupVersionKind{
+		Group:   "qubership.org",
+		Version: "v1alpha1",
+		Kind:    "MongodbDeployment",
+	}
+
+	return wait.PollUntilContextTimeout(ctx, 5*time.Second, 10*time.Minute, true, func(ctx context.Context) (bool, error) {
+		mongoCR := &unstructured.Unstructured{}
+		mongoCR.SetGroupVersionKind(mongoGVK)
+
+		err := k8sClient.Get(ctx, k8type.NamespacedName{
+			Name:      name,
+			Namespace: namespace,
+		}, mongoCR)
+		if err != nil {
+			return false, err
+		}
+
+		status, found, err := unstructured.NestedSlice(mongoCR.Object, "status", "conditions")
+		if !found || err != nil {
+			return false, fmt.Errorf("unable to find status.conditions in MongoDBCluster")
+		}
+
+		for _, cond := range status {
+			condMap, ok := cond.(map[string]interface{})
+			if !ok {
+				continue
+			}
+
+			t, _ := condMap["type"].(string)
+			s, ok := condMap["status"].(bool) // read as bool instead of string
+
+			if !ok {
+				continue
+			}
+
+			switch strings.ToLower(t) {
+			case "successful":
+				if s {
+					setupLog.Info("MongoDB CR status is Successful")
+					return true, nil
+				}
+			case "failed":
+				if s {
+					setupLog.Error(nil, "MongoDB CR failed")
+					return true, fmt.Errorf("MongoDB CR failed")
+				}
+			}
+			setupLog.Info("Waiting for MongoDB CR to be ready", "type", t, "status", s)
+		}
+
+		return false, nil
+	})
 }
 
 func ignoreStatusUpdatePredicate() predicate.Predicate {
@@ -77,14 +152,14 @@ func (r *MongodbSupplServiceReconciler) SetupWithManager(mgr ctrl.Manager) error
 
 func newReconciler(mgr ctrl.Manager) reconcile.Reconciler {
 	return &core.ReconcileCommonService{
-		Client:           mgr.GetClient(),
-		KubeConfig:       mgr.GetConfig(),
-		Scheme:           mgr.GetScheme(),
-		Executor:         core.DefaultExecutor(),
-		Builder:          &pkg.MongoServiceBuilder{},
+		Client:     mgr.GetClient(),
+		KubeConfig: mgr.GetConfig(),
+		Scheme:     mgr.GetScheme(),
+		Executor:   core.DefaultExecutor(),
+		Builder:    &pkg.MongoServiceBuilder{},
 		// PredeployBuilder: &impl.PreDeployBuilder{},
 		// DRBuilder:        &impl.DRBuilder{},
-		Reconciler:       NewCommonReconciler(),
+		Reconciler: NewCommonReconciler(),
 	}
 }
 
