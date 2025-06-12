@@ -1,6 +1,6 @@
 module github.com/Netcracker/qubership-mongodb-supplementary
 
-go 1.23.0
+go 1.24.3
 
 require (
 	github.com/Netcracker/qubership-credential-manager v0.0.3
@@ -88,7 +88,7 @@ require (
 	github.com/youmark/pkcs8 v0.0.0-20181117223130-1be2e3e5546d // indirect
 	go.mongodb.org/mongo-driver v1.14.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
-	golang.org/x/crypto v0.31.0 // indirect
+	golang.org/x/crypto v0.35.0 // indirect
 	golang.org/x/exp v0.0.0-20230817173708-d852ddb80c63 // indirect
 	golang.org/x/net v0.33.0 // indirect
 	golang.org/x/oauth2 v0.12.0 // indirect
