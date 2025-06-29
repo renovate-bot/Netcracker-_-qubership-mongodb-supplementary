@@ -153,6 +153,7 @@ type Backup struct {
 	BackupApiSecretName            string                     `json:"backupApiSecretName,omitempty"`
 	RestoreUserSecretName          string                     `json:"restoreUserSecretName,omitempty"`
 	BackupSecretName               string                     `json:"backupSecretName,omitempty"`
+	Affinity                       *v1.Affinity               `json:"affinity,omitempty"`
 }
 
 type S3backup struct {
@@ -186,6 +187,7 @@ type Dbaas struct {
 	DbaasAggregatorSecretName                 string                   `json:"dbaasAggregatorSecretName,omitempty"`
 	DbaasRegistrationSecretName               string                   `json:"dbaasRegistrationSecretName,omitempty"`
 	DbaasAdminRoleSecretName                  string                   `json:"dbaasAdminRoleSecretName,omitempty"`
+	Affinity                                  *v1.Affinity             `json:"affinity,omitempty"`
 }
 
 type PrometheusExporter struct {
@@ -210,4 +212,5 @@ type RobotTests struct {
 	LeftNodesPattern   string                   `json:"leftNodesPattern,omitempty"`
 	RightNodesPattern  string                   `json:"rightNodesPattern,omitempty"`
 	PriorityClassName  string                   `json:"priorityClassName,omitempty"`
+	Affinity           *v1.Affinity             `json:"affinity,omitempty"`
 }

@@ -133,7 +133,8 @@ func (r *BackupDeployment) Execute(ctx core.ExecutionContext) error {
 		backup.StorageDirectory,
 		backup.Storage.EmptyDir,
 		numberOfReplicas,
-		spec.Spec.Backup.PriorityClassName)
+		spec.Spec.Backup.PriorityClassName,
+		spec.Spec.Backup.Affinity)
 
 	err := credsManager.AddCredHashToPodTemplate([]string{spec.Spec.MongoDB.MongoRootSecretName}, &dc.Spec.Template)
 	if err != nil {

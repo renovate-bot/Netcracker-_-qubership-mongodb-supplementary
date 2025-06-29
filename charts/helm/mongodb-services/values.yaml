@@ -16,6 +16,7 @@ operator:
     limits:
       cpu: 100m
       memory: 128Mi
+  affinity:
 
 global: 
   profile: ""
@@ -210,6 +211,7 @@ backup:
   granularNumParallelConnections: 4
   enableFullRestore: false
   configCollections:
+  affinity:
 
 dbaas:
   # Mandatory Dbaas docker image link
@@ -270,6 +272,7 @@ dbaas:
     limits:
       cpu: 20m
       memory: 64Mi
+  affinity:
 
 prometheusExporter:
   # Mandatory Monitoring docker image link
@@ -345,6 +348,7 @@ robotTests:
     limits:
       cpu: 200m
       memory: 256Mi
+  affinity:
 
 role:
   # Specifies whether a role should be created

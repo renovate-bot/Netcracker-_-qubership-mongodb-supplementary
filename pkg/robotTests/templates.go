@@ -19,7 +19,7 @@ func RobotTemplate(namespace string, image string,
 	resources corev1.ResourceRequirements,
 	nodeSelector map[string]string, tolerations []corev1.Toleration,
 	env []corev1.EnvVar, securityContext *corev1.PodSecurityContext,
-	tls types.TLS, vaultRegistration types.VaultRegistration, priorityClassName, serviceAccountName string) *v1.Deployment {
+	tls types.TLS, vaultRegistration types.VaultRegistration, priorityClassName, serviceAccountName string, affinity *corev1.Affinity) *v1.Deployment {
 	allowPrivilegeEscalation := false
 	var replicas int32 = 1
 	dc := &v1.Deployment{
@@ -64,6 +64,7 @@ func RobotTemplate(namespace string, image string,
 						},
 					},
 					NodeSelector: nodeSelector,
+					Affinity:     affinity,
 					Tolerations:  tolerations,
 				},
 			},

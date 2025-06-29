@@ -99,6 +99,10 @@ spec:
     {{- if .Values.backup.priorityClassName }}
     priorityClassName: {{ .Values.backup.priorityClassName | quote }}
     {{- end }}
+    {{- if .Values.backup.affinity }}
+    affinity:
+      {{- toYaml .Values.backup.affinity | nindent 6 }}
+    {{- end }}
     {{- if .Values.backup.additionalNodeLabels }}
     additionalNodeLabels:
       {{- range $key, $value := .Values.backup.additionalNodeLabels }}
@@ -192,6 +196,10 @@ spec:
     {{- if .Values.dbaas.priorityClassName }}
     priorityClassName: {{ .Values.dbaas.priorityClassName | quote }}
     {{- end }}
+    {{- if .Values.dbaas.affinity }}
+    affinity:
+      {{- toYaml .Values.dbaas.affinity | nindent 6 }}
+    {{- end }}
     multiUsers: {{ .Values.dbaas.multiUsers }}
     dbaasAdminSecretName: {{ .Values.dbaas.dbaasAdminSecretName }}
     dbaasAggregatorSecretName: {{ .Values.dbaas.dbaasAggregatorSecretName }}
@@ -284,6 +292,10 @@ spec:
     dockerImage: {{template "find_image" (dict "deployName" "dockerRobotTests" "SERVICE_NAME" "mongo-tests" "vals" .Values "default" .Values.robotTests.dockerImage) }}
     {{- if .Values.robotTests.priorityClassName }}
     priorityClassName: {{ .Values.robotTests.priorityClassName | quote }}
+    {{- end }}
+    {{- if .Values.robotTests.affinity }}
+    affinity:
+      {{- toYaml .Values.robotTests.affinity | nindent 6 }}
     {{- end }}
     {{- if .Values.robotTests.tags }}
     tags: {{ .Values.robotTests.tags }}
@@ -446,6 +458,10 @@ spec:
       - name: root-ca
         secret:
           secretName: {{ .Values.tls.certificateSecretName }}
+      {{- end }}
+      {{- if .Values.operator.affinity }}
+      affinity:
+        {{- toYaml .Values.operator.affinity | nindent 8 }}
       {{- end }}
       {{- if .Values.policies }}
       tolerations:

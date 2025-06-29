@@ -144,6 +144,7 @@ func (r *DbaasDeployment) Execute(ctx core.ExecutionContext) error {
 		numberOfReplicas,
 		dbaasPort,
 		spec.Spec.Dbaas.PriorityClassName,
+		spec.Spec.Dbaas.Affinity,
 	)
 
 	err := credsManager.AddCredHashToPodTemplate([]string{spec.Spec.MongoDB.MongoRootSecretName}, &dc.Spec.Template)

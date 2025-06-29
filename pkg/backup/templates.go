@@ -10,7 +10,7 @@ import (
 )
 
 func BackupDeploymentTemplate(spec *v1alpha1.MongodbSupplServiceSpec, pvcName string, namespace string, nodeSelector map[string]string,
-	env []v1.EnvVar, tolerations []v1.Toleration, storageDirectory string, emptyDir bool, numberOfReplicas int32, priorityClassName string) *v12.Deployment {
+	env []v1.EnvVar, tolerations []v1.Toleration, storageDirectory string, emptyDir bool, numberOfReplicas int32, priorityClassName string, affinity *v1.Affinity) *v12.Deployment {
 	secret := utils.MongoSecret
 	storage := utils.BackupStorage
 
@@ -91,6 +91,7 @@ func BackupDeploymentTemplate(spec *v1alpha1.MongodbSupplServiceSpec, pvcName st
 						},
 					},
 					NodeSelector: nodeSelector,
+					Affinity:     affinity,
 					Tolerations:  tolerations,
 					Volumes: []v1.Volume{
 						v1.Volume{
