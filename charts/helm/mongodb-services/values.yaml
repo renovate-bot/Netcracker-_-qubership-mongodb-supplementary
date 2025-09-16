@@ -117,6 +117,7 @@ tls:
 
 backup:
   install: true
+  pdb: false
   storageDirectory: /backup-storage
   s3:
     enabled: false
@@ -215,6 +216,7 @@ backup:
 
 dbaas:
   # Mandatory Dbaas docker image link
+  pdb: false
   dockerImage: ghcr.io/netcracker/qubership-dbaas-mongo:main
   priorityClassName:
   # apiVersion: v1
