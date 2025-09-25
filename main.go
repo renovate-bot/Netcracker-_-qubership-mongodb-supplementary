@@ -82,10 +82,10 @@ func main() {
 
 	watchNamespace, _ := getWatchNamespace()
 	mgr, err := ctrl.NewManager(ctrl.GetConfigOrDie(), ctrl.Options{
-		Scheme: scheme,
+		Scheme:                 scheme,
 		HealthProbeBindAddress: probeAddr,
 		LeaderElection:         enableLeaderElection,
-		LeaderElectionID:       "fde39fcf.qubership.org",
+		LeaderElectionID:       "fde39fcf.netcracker.com",
 		// Namespace:              watchNamespace,
 		Cache: cache.Options{
 			DefaultNamespaces: map[string]cache.Config{watchNamespace: cache.Config{}},

@@ -49,9 +49,9 @@ type MongodbSupplServiceReconciler struct {
 	Reconciler reconcile.Reconciler
 }
 
-//+kubebuilder:rbac:groups=qubership.org,resources=mongodbsupplservices,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=qubership.org,resources=mongodbsupplservices/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=qubership.org,resources=mongodbsupplservices/finalizers,verbs=update
+//+kubebuilder:rbac:groups=netcracker.com,resources=mongodbsupplservices,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=netcracker.com,resources=mongodbsupplservices/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=netcracker.com,resources=mongodbsupplservices/finalizers,verbs=update
 
 // Reconcile is part of the main kubernetes reconciliation loop which aims to
 // move the current state of the cluster closer to the desired state.
@@ -78,7 +78,7 @@ func WaitForMongoDBOperatorReady(k8sClient client.Client, name, namespace string
 	ctx := context.Background()
 
 	mongoGVK := schema.GroupVersionKind{
-		Group:   "qubership.org",
+		Group:   "netcracker.com",
 		Version: "v1alpha1",
 		Kind:    "MongodbDeployment",
 	}

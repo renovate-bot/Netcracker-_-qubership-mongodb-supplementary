@@ -8,7 +8,7 @@ metadata:
   name: mongodbsupplservice-viewer-role
 rules:
 - apiGroups:
-  - qubership.org
+  - netcracker.com
   resources:
   - mongodbsupplservices
   verbs:
@@ -16,7 +16,7 @@ rules:
   - list
   - watch
 - apiGroups:
-  - qubership.org
+  - netcracker.com
   resources:
   - mongodbsupplservices/status
   verbs:

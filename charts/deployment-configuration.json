@@ -1,6 +1,6 @@
 {
   "statusPolling":{
-    "resourceType": "mongodbsupplservices.qubership.org",
+    "resourceType": "mongodbsupplservices.netcracker.com",
     "resourceName": "mongodb-services-operator",
     "statusPath": "$.status.conditions[?(@.type=='Successful')]",
     "statusPathFail": "$.status.conditions[?(@.type=='Failed')]",

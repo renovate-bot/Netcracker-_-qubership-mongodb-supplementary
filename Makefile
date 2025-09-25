@@ -28,8 +28,8 @@ BUNDLE_METADATA_OPTS ?= $(BUNDLE_CHANNELS) $(BUNDLE_DEFAULT_CHANNEL)
 # This variable is used to construct full image tags for bundle and catalog images.
 #
 # For example, running 'make bundle-build bundle-push catalog-build catalog-push' will build and push both
-# qubership.org/mongodb-services-bundle:$VERSION and qubership.org/mongodb-services-catalog:$VERSION.
-IMAGE_TAG_BASE ?= qubership.org/mongodb-services
+# netcracker.com/mongodb-services-bundle:$VERSION and netcracker.com/mongodb-services-catalog:$VERSION.
+IMAGE_TAG_BASE ?= netcracker.com/mongodb-services
 
 # BUNDLE_IMG defines the image:tag used for the bundle.
 # You can use it as an arg. (E.g make bundle-build BUNDLE_IMG=<some-registry>/<project-name-bundle>:<tag>)
@@ -97,7 +97,7 @@ help: ## Display this help.
 .PHONY: manifests
 manifests: controller-gen ## Generate WebhookConfiguration, ClusterRole and CustomResourceDefinition objects.
 	$(CONTROLLER_GEN) rbac:roleName=manager-role crd webhook paths="./..." output:crd:artifacts:config=charts/helm/mongodb-services/crds
-	mv charts/helm/mongodb-services/crds/qubership.org_mongodbsupplservices.yaml charts/helm/mongodb-services/crds/crd.yaml
+	mv charts/helm/mongodb-services/crds/netcracker.com_mongodbsupplservices.yaml charts/helm/mongodb-services/crds/crd.yaml
 
 .PHONY: generate
 generate: controller-gen ## Generate code containing DeepCopy, DeepCopyInto, and DeepCopyObject method implementations.
