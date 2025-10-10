@@ -2,6 +2,9 @@ kind: Service
 apiVersion: v1
 metadata:
   name: {{ .Values.operator.operatorName }}
+  labels:
+    name: {{ .Values.operator.operatorName }}
+    app.kubernetes.io/name: {{ .Values.operator.operatorName }}
 spec:
   ports:
     - name: http

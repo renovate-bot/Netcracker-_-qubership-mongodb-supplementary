@@ -46,8 +46,13 @@ func (r *PrometheusExporterService) Execute(ctx core.ExecutionContext) error {
 	}
 
 	labels := map[string]string{
-		utils.App:          utils.MongoCluster,
-		utils.Microservice: utils.MongoPrometheusExporter,
+		utils.App:                               utils.MongoCluster,
+		utils.Microservice:                      utils.MongoPrometheusExporter,
+		"app.kubernetes.io/part-of":             "mongodb-services",
+		"name":                                  utils.MongoPrometheusExporter,
+		"app.kubernetes.io/name":                utils.MongoPrometheusExporter,
+		"app.kubernetes.io/managed-by":          "operator",
+		"app.kubernetes.io/managed-by-operator": "mongodb-services-operator",
 	}
 
 	selectors := map[string]string{

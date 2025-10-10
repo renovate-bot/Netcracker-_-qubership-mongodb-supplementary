@@ -27,13 +27,16 @@ func (r *DbaasService) Execute(ctx core.ExecutionContext) error {
 	template := cUtils.SimpleServiceTemplate(
 		utils.DbaasName,
 		map[string]string{
-			constants.App:          utils.MongoCluster,
-			constants.Microservice: utils.DbaasName,
-			utils.Name:             utils.DbaasName,
-			utils.AppName:          utils.DbaasName,
-			utils.AppTechnology:    "golang",
-			utils.AppComponent:     "backend",
-			utils.AppInstance:      spec.Spec.Instance,
+			constants.App:              utils.MongoCluster,
+			constants.Microservice:     utils.DbaasName,
+			utils.Name:                 utils.DbaasName,
+			utils.AppName:              utils.DbaasName,
+			utils.AppTechnology:        "go",
+			utils.AppComponent:         "backend",
+			utils.AppInstance:          spec.Spec.Instance,
+			utils.AppManagedBy:         "operator",
+			utils.AppPartOf:            "mongodb-services",
+			utils.AppManagedByOperator: "mongodb-services-operator",
 		},
 		map[string]string{
 			utils.Name: utils.DbaasName,

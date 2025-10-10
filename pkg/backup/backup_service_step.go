@@ -27,13 +27,16 @@ func (r *BackupService) Execute(ctx core.ExecutionContext) error {
 	template := cUtils.SimpleServiceTemplate(
 		utils.BackupDaemon,
 		map[string]string{
-			constants.App:          utils.MongoCluster,
-			constants.Microservice: utils.BackupDaemon,
-			utils.Name:             utils.BackupDaemon,
-			utils.AppName:          utils.BackupDaemon,
-			utils.AppTechnology:    "python",
-			utils.AppComponent:     "backend",
-			utils.AppInstance:      spec.Spec.Instance,
+			constants.App:              utils.MongoCluster,
+			constants.Microservice:     utils.BackupDaemon,
+			utils.Name:                 utils.BackupDaemon,
+			utils.AppName:              utils.BackupDaemon,
+			utils.AppTechnology:        "python",
+			utils.AppComponent:         "backend",
+			utils.AppInstance:          spec.Spec.Instance,
+			utils.AppManagedBy:         "operator",
+			utils.AppPartOf:            "mongodb-services",
+			utils.AppManagedByOperator: "mongodb-services-operator",
 		},
 		map[string]string{
 			utils.Name: utils.BackupDaemon,
