@@ -441,6 +441,10 @@ spec:
               drop:
                 - ALL
           env:
+            - name: RELEASE_NAME
+              value: "{{ .Release.Name }}"
+            - name: APP_VERSION
+              value: "{{ .Chart.AppVersion }}"
             - name: CLOUD_PUBLIC_HOST
               value: {{ .Values.CLOUD_PUBLIC_HOST }}
             - name: NAMESPACE

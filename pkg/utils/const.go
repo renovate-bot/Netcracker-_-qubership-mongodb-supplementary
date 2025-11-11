@@ -98,7 +98,6 @@ const DbaasAggregatorCreds = "dbaas-aggregator-credentials.v1"
 const DbaasRegistrationCreds = "dbaas-aggregator-registration-credentials.v1"
 const DbaasAdminRoleCreds = "dbaas-streaming-role.v1"
 
-
 const MongoMonitoringAgent = "mongodb-monitoring-agent"
 const MonitoringCreds = "mongodb-monitoring-credentials.v1"
 const MonitoringContextVar = "mongodb-monitoring-password"
@@ -205,7 +204,7 @@ Error: Could not open history file.
 REPL session history will not be persisted.
  `
 
- const (
+const (
 	AppName              = "app.kubernetes.io/name"
 	AppInstance          = "app.kubernetes.io/instance"
 	AppVersion           = "app.kubernetes.io/version"

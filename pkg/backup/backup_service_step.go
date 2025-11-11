@@ -1,6 +1,8 @@
 package backup
 
 import (
+	"os"
+
 	"github.com/Netcracker/qubership-mongodb-supplementary/api/v1alpha1"
 	"github.com/Netcracker/qubership-mongodb-supplementary/pkg/utils"
 	"github.com/Netcracker/qubership-nosqldb-operator-core/pkg/constants"
@@ -33,7 +35,7 @@ func (r *BackupService) Execute(ctx core.ExecutionContext) error {
 			utils.AppName:              utils.BackupDaemon,
 			utils.AppTechnology:        "python",
 			utils.AppComponent:         "backend",
-			utils.AppInstance:          spec.Spec.Instance,
+			utils.AppInstance:          os.Getenv("RELEASE_NAME"),
 			utils.AppManagedBy:         "operator",
 			utils.AppPartOf:            "mongodb-services",
 			utils.AppManagedByOperator: "mongodb-services-operator",

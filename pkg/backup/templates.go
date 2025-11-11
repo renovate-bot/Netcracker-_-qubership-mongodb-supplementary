@@ -1,12 +1,15 @@
 package backup
 
 import (
+	"os"
+
 	"github.com/Netcracker/qubership-mongodb-supplementary/api/v1alpha1"
 	"github.com/Netcracker/qubership-mongodb-supplementary/pkg/utils"
 	cUtils "github.com/Netcracker/qubership-nosqldb-operator-core/pkg/utils"
 	v12 "k8s.io/api/apps/v1"
 	v1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/util/intstr"
 )
 
 func BackupDeploymentTemplate(spec *v1alpha1.MongodbSupplServiceSpec, pvcName string, namespace string, nodeSelector map[string]string,
@@ -35,8 +38,17 @@ func BackupDeploymentTemplate(spec *v1alpha1.MongodbSupplServiceSpec, pvcName st
 			Name:      utils.BackupDaemon,
 			Namespace: namespace,
 			Labels: map[string]string{
-				utils.App:          utils.MongoCluster,
-				utils.Microservice: utils.BackupDaemon,
+				utils.App:                  utils.MongoCluster,
+				utils.Microservice:         utils.BackupDaemon,
+				utils.AppPartOf:            "mongodb-services",
+				utils.Name:                 utils.BackupDaemon,
+				utils.AppName:              utils.BackupDaemon,
+				utils.AppInstance:          os.Getenv("RELEASE_NAME"),
+				utils.AppVersion:           os.Getenv("APP_VERSION"),
+				utils.AppComponent:         "backend",
+				utils.AppManagedBy:         "operator",
+				utils.AppManagedByOperator: "mongodb-services-operator",
+				utils.AppTechnology:        "python",
 			},
 		},
 		Spec: v12.DeploymentSpec{
@@ -77,6 +89,30 @@ func BackupDeploymentTemplate(spec *v1alpha1.MongodbSupplServiceSpec, pvcName st
 							},
 							Env:       env,
 							Resources: *spec.Backup.Resources,
+							LivenessProbe: &v1.Probe{
+								ProbeHandler: v1.ProbeHandler{
+									TCPSocket: &v1.TCPSocketAction{
+										Port: intstr.IntOrString{Type: intstr.Int, IntVal: 8080},
+									},
+								},
+								InitialDelaySeconds: 5,
+								TimeoutSeconds:      30,
+								PeriodSeconds:       5,
+								SuccessThreshold:    1,
+								FailureThreshold:    12,
+							},
+							ReadinessProbe: &v1.Probe{
+								ProbeHandler: v1.ProbeHandler{
+									TCPSocket: &v1.TCPSocketAction{
+										Port: intstr.IntOrString{Type: intstr.Int, IntVal: 8080},
+									},
+								},
+								InitialDelaySeconds: 5,
+								TimeoutSeconds:      30,
+								PeriodSeconds:       5,
+								SuccessThreshold:    1,
+								FailureThreshold:    12,
+							},
 							VolumeMounts: []v1.VolumeMount{
 								v1.VolumeMount{
 									Name:      storage,

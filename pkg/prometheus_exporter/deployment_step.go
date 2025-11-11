@@ -147,7 +147,8 @@ func (r *PrometheusExporterDeployment) Execute(ctx core.ExecutionContext) error 
 		tolerations,
 		spec.Spec.ImagePullPolicy,
 		spec.Spec.TLS,
-		spec.Spec.PrometheusExporter.PriorityClassName)
+		spec.Spec.PrometheusExporter.PriorityClassName,
+		spec.Spec.Instance)
 
 	err := credsManager.AddCredHashToPodTemplate([]string{spec.Spec.MongoDB.MongoRootSecretName}, &dc.Spec.Template)
 	if err != nil {

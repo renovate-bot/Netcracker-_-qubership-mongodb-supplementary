@@ -5,6 +5,8 @@ metadata:
   labels:
     name: {{ .Values.operator.operatorName }}
     app.kubernetes.io/name: {{ .Values.operator.operatorName }}
+    app.kubernetes.io/managed-by: "operator"
+    app.kubernetes.io/managed-by-operator: "mongodb-services-operator"
 spec:
   ports:
     - name: http

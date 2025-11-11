@@ -1,6 +1,8 @@
 package dbaas
 
 import (
+	"os"
+
 	"github.com/Netcracker/qubership-mongodb-supplementary/api/v1alpha1"
 	"github.com/Netcracker/qubership-mongodb-supplementary/pkg/utils"
 	"github.com/Netcracker/qubership-nosqldb-operator-core/pkg/constants"
@@ -33,7 +35,7 @@ func (r *DbaasService) Execute(ctx core.ExecutionContext) error {
 			utils.AppName:              utils.DbaasName,
 			utils.AppTechnology:        "go",
 			utils.AppComponent:         "backend",
-			utils.AppInstance:          spec.Spec.Instance,
+			utils.AppInstance:          os.Getenv("RELEASE_NAME"),
 			utils.AppManagedBy:         "operator",
 			utils.AppPartOf:            "mongodb-services",
 			utils.AppManagedByOperator: "mongodb-services-operator",
