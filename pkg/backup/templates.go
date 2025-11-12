@@ -92,7 +92,7 @@ func BackupDeploymentTemplate(spec *v1alpha1.MongodbSupplServiceSpec, pvcName st
 							LivenessProbe: &v1.Probe{
 								ProbeHandler: v1.ProbeHandler{
 									TCPSocket: &v1.TCPSocketAction{
-										Port: intstr.IntOrString{Type: intstr.Int, IntVal: 8080},
+										Port: intstr.IntOrString{Type: intstr.Int, IntVal: cUtils.GetHTTPPort(spec.TLS.Enabled)},
 									},
 								},
 								InitialDelaySeconds: 5,
@@ -104,7 +104,7 @@ func BackupDeploymentTemplate(spec *v1alpha1.MongodbSupplServiceSpec, pvcName st
 							ReadinessProbe: &v1.Probe{
 								ProbeHandler: v1.ProbeHandler{
 									TCPSocket: &v1.TCPSocketAction{
-										Port: intstr.IntOrString{Type: intstr.Int, IntVal: 8080},
+										Port: intstr.IntOrString{Type: intstr.Int, IntVal: cUtils.GetHTTPPort(spec.TLS.Enabled)},
 									},
 								},
 								InitialDelaySeconds: 5,
