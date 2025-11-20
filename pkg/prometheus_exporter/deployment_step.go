@@ -136,6 +136,15 @@ func (r *PrometheusExporterDeployment) Execute(ctx core.ExecutionContext) error 
 		tolerations = spec.Spec.Policies.Tolerations
 	}
 
+	var healthzPort int
+	if !spec.Spec.SchemaSettings.Sharded {
+		healthzPort = 9218
+	} else if simpleKV["EXPORT_MONGOS"] == "false" && len(members) > 0 {
+		healthzPort = 9217
+	} else {
+		healthzPort = 9216
+	}
+
 	dc := PrometheusExporterDeploymentTemplate(
 		request.Namespace,
 		exporter.DockerImage,
@@ -148,7 +157,8 @@ func (r *PrometheusExporterDeployment) Execute(ctx core.ExecutionContext) error 
 		spec.Spec.ImagePullPolicy,
 		spec.Spec.TLS,
 		spec.Spec.PrometheusExporter.PriorityClassName,
-		spec.Spec.Instance)
+		spec.Spec.Instance,
+		healthzPort)
 
 	err := credsManager.AddCredHashToPodTemplate([]string{spec.Spec.MongoDB.MongoRootSecretName}, &dc.Spec.Template)
 	if err != nil {
