@@ -14,7 +14,7 @@ import (
 
 func PrometheusExporterDeploymentTemplate(namespace string, image string, nodeSelector map[string]string, serviceAccountName string,
 	resources v1.ResourceRequirements, env []v1.EnvVar, securityContext *v1.PodSecurityContext, tolerations []v1.Toleration, prometheusExporterImagePullPolicy v1.PullPolicy,
-	tls types.TLS, priorityClassName, instance string) *v12.Deployment {
+	tls types.TLS, priorityClassName, instance string, healthzPort int) *v12.Deployment {
 	var replicas int32 = 1
 	allowPrivilegeEscalation := false
 	dc := &v12.Deployment{
@@ -69,7 +69,7 @@ func PrometheusExporterDeploymentTemplate(namespace string, image string, nodeSe
 							LivenessProbe: &v1.Probe{
 								ProbeHandler: v1.ProbeHandler{
 									TCPSocket: &v1.TCPSocketAction{
-										Port: intstr.IntOrString{Type: intstr.Int, IntVal: 9216},
+										Port: intstr.IntOrString{Type: intstr.Int, IntVal: int32(healthzPort)},
 									},
 								},
 								InitialDelaySeconds: 5,
@@ -81,7 +81,7 @@ func PrometheusExporterDeploymentTemplate(namespace string, image string, nodeSe
 							ReadinessProbe: &v1.Probe{
 								ProbeHandler: v1.ProbeHandler{
 									TCPSocket: &v1.TCPSocketAction{
-										Port: intstr.IntOrString{Type: intstr.Int, IntVal: 9216},
+										Port: intstr.IntOrString{Type: intstr.Int, IntVal: int32(healthzPort)},
 									},
 								},
 								InitialDelaySeconds: 5,
