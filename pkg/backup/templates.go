@@ -57,6 +57,13 @@ func BackupDeploymentTemplate(spec *v1alpha1.MongodbSupplServiceSpec, pvcName st
 					utils.Name: utils.BackupDaemon,
 				},
 			},
+			Strategy: v12.DeploymentStrategy{
+				Type: v12.RollingUpdateDeploymentStrategyType,
+				RollingUpdate: &v12.RollingUpdateDeployment{
+					MaxUnavailable: &intstr.IntOrString{IntVal: 1},
+					MaxSurge:       &intstr.IntOrString{IntVal: 0},
+				},
+			},
 			Replicas: &numberOfReplicas,
 			Template: v1.PodTemplateSpec{
 				ObjectMeta: metav1.ObjectMeta{
