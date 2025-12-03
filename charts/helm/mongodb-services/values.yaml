@@ -279,6 +279,26 @@ dbaas:
 prometheusExporter:
   # Mandatory Monitoring docker image link
   dockerImage:  ghcr.io/netcracker/qubership-mongodb-prometheus-exporter:main
+  alerts:
+    common:
+      podRestartCount: 0
+      podRestartPeriod: 6m
+      replicationLagSeconds: 10          # Threshold for replication lag in seconds
+      cursorTimeoutThreshold: 100        # Threshold for number of cursors timing out in 10 minutes
+      cpuUsageThreshold: 95              # CPU usage threshold in percent
+      memoryUsageThreshold: 95           # Memory usage threshold in percent
+      balancerDisabledFor: "2m"          # Duration to wait before firing balancer disabled alert
+      chunkMigrationThreshold: 0         # Threshold for failed chunk migrations
+      chunkUnevenThreshold: 30           # Stddev/avg % for uneven chunk distribution
+      chunkUnevenFor: "10m"              # Duration to wait before firing uneven chunk alert
+      connectionsThreshold: 90           # Threshold % of connections used
+      connectionsFor: "2m"               # Duration to wait before firing too many connections alert
+      cachePressureThreshold: 85         # WiredTiger cache pressure threshold %
+      cachePressureFor: "3m"             # Duration to wait before firing WiredTiger cache pressure alert
+    backup:
+      usedSpaceThreshold: 80
+      usedInodesThreshold: 80
+
   priorityClassName:
   # Key-value node labels for monitoring.
   # Example:
